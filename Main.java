@@ -13,18 +13,34 @@ public class Main {
         do {
             System.out.println("\n===== Student Grade Management System =====");
             System.out.println("1. Add Student");
-            System.out.println("2. Exit");
+            System.out.println("2. Display All Students");
+            System.out.println("3. Search Student By ID");
+            System.out.println("4. Calculate Average Marks");
+            System.out.println("5. Exit");
             System.out.print("Enter Choice: ");
 
             choice = input.nextInt();
             input.nextLine();
 
             switch (choice) {
+
                 case 1:
                     addStudent();
                     break;
 
                 case 2:
+                    displayStudents();
+                    break;
+
+                case 3:
+                    searchStudent();
+                    break;
+
+                case 4:
+                    calculateAverage();
+                    break;
+
+                case 5:
                     System.out.println("Program Ended.");
                     break;
 
@@ -32,7 +48,7 @@ public class Main {
                     System.out.println("Invalid Choice!");
             }
 
-        } while (choice != 2);
+        } while (choice != 5);
     }
 
     public static void addStudent() {
@@ -50,5 +66,63 @@ public class Main {
         students.add(new Student(id, name, marks));
 
         System.out.println("Student Added Successfully!");
+    }
+
+    public static void displayStudents() {
+
+        if (students.isEmpty()) {
+            System.out.println("No Student Records Found.");
+            return;
+        }
+
+        System.out.println("\nID\tName\tMarks");
+
+        for (Student s : students) {
+            System.out.println(s);
+        }
+    }
+
+    public static void searchStudent() {
+
+        System.out.print("Enter Student ID: ");
+        String searchId = input.nextLine();
+
+        boolean found = false;
+
+        for (Student s : students) {
+
+            if (s.getStudentId().equalsIgnoreCase(searchId)) {
+
+                System.out.println("\nStudent Found");
+                System.out.println("ID: " + s.getStudentId());
+                System.out.println("Name: " + s.getStudentName());
+                System.out.println("Marks: " + s.getMarks());
+
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            System.out.println("Student Not Found.");
+        }
+    }
+
+    public static void calculateAverage() {
+
+        if (students.isEmpty()) {
+            System.out.println("No Student Records Available.");
+            return;
+        }
+
+        double total = 0;
+
+        for (Student s : students) {
+            total += s.getMarks();
+        }
+
+        double average = total / students.size();
+
+        System.out.printf("Average Marks = %.2f%n", average);
     }
 }
